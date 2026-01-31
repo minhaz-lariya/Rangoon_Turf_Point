@@ -12,15 +12,15 @@ using Turf_Point.ApplicationContext;
 namespace Turf_Point.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20251225044438_merry_christmas")]
-    partial class merry_christmas
+    [Migration("20260131104547_init_migration")]
+    partial class init_migration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.0")
+                .HasAnnotation("ProductVersion", "10.0.2")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -77,6 +77,8 @@ namespace Turf_Point.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("RegistrationId");
+
                     b.ToTable("BookingMasters");
                 });
 
@@ -97,12 +99,17 @@ namespace Turf_Point.Migrations
                     b.Property<double>("Rate")
                         .HasColumnType("float");
 
+                    b.Property<string>("Status")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("TimeslotId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BookingMasterId");
+
+                    b.HasIndex("TimeslotId");
 
                     b.ToTable("BookingSlots");
                 });
@@ -114,6 +121,9 @@ namespace Turf_Point.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("BookingMasterId")
                         .HasColumnType("int");
@@ -160,8 +170,7 @@ namespace Turf_Point.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UserName")
                         .IsRequired()
@@ -208,6 +217,17 @@ namespace Turf_Point.Migrations
                     b.ToTable("timeslots");
                 });
 
+            modelBuilder.Entity("Turf_Point.Models.BookingMaster", b =>
+                {
+                    b.HasOne("Turf_Point.Models.Registration", "Registration")
+                        .WithMany()
+                        .HasForeignKey("RegistrationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Registration");
+                });
+
             modelBuilder.Entity("Turf_Point.Models.BookingSlot", b =>
                 {
                     b.HasOne("Turf_Point.Models.BookingMaster", "BookingMaster")
@@ -216,7 +236,15 @@ namespace Turf_Point.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Turf_Point.Models.Timeslot", "Timeslot")
+                        .WithMany()
+                        .HasForeignKey("TimeslotId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("BookingMaster");
+
+                    b.Navigation("Timeslot");
                 });
 
             modelBuilder.Entity("Turf_Point.Models.PaymentMaster", b =>

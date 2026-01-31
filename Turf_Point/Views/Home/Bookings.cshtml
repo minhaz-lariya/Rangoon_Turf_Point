@@ -35,7 +35,7 @@
 
 <script>
     $(document).ready(function() {
-        const customerId = 2; // Change dynamically if needed
+        const customerId = parseInt(localStorage.getItem("UserId")); // Change dynamically if needed
         const apiUrl = `@Url.Content("~/api/BookingMaster/CustomerBookings/")${customerId}`;
 
         $.ajax({
@@ -111,6 +111,5 @@
             font-size: 0.75rem;
             padding: 0.25em 0.5em;
         }
-
     }
 </style>

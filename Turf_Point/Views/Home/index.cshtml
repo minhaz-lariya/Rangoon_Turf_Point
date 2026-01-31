@@ -1,207 +1,322 @@
-﻿
-@{
-    ViewData["Title"] = "index";
+﻿@{
+    ViewData["Title"] = "Index";
     Layout = "~/Views/Shared/_UserLayout.cshtml";
 }
 
-<div id="mainCarousel" style="margin-top: -15px" class="carousel slide" data-bs-ride="carousel">
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-            <img src="@Url.Content("~/sliders/slider1.png")" class="d-block w-100" alt="Turf 1">
-        </div>
-        <div class="carousel-item">
-            <img src="@Url.Content("~/sliders/slider2.png")" class="d-block w-100" alt="Turf 2">
-        </div>
-        <div class="carousel-item">
-            <img src="@Url.Content("~/sliders/slider3.png")" class="d-block w-100" alt="Turf 3">
-        </div>
-        <div class="carousel-item">
-            <img src="@Url.Content("~/sliders/slider4.png")" class="d-block w-100" alt="Turf 4">
-        </div>
-    </div>
-
-    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-    </button>
+<!-- ================= CAROUSEL ================= -->
+<div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+    <img src="@Url.Content("~/images/rngn1.jpg")" class="d-block w-100">
 </div>
 
+<!-- ================= ABOUT ================= -->
+<section class="container my-5">
+    <div class="row align-items-stretch">
 
+        <!-- LEFT : ABOUT CONTENT -->
+        <div class="col-md-7 d-flex">
+            <div class="about-content w-100">
+                <p class="text-muted">
+                    Rangoon Box Cricket is a premium box cricket facility designed
+                    for players who want more than just a game. We combine
+                    international-quality turf, professional lighting, and a
+                    well-managed environment to deliver a top-class cricket experience.
+                </p>
 
+                <p class="text-muted">
+                    From friendly matches and practice sessions to corporate events
+                    and tournaments, our turf is built to support every level of play
+                    with comfort, safety, and consistency.
+                </p>
 
-<!-- About Section -->
-<section id="about" class="container my-5">
-    <h2 class="text-center mb-4">About Turf Point</h2>
-    <p class="text-center">
-        Turf Point is your ultimate destination for cricket, football, and event bookings.
-        We provide world-class turf grounds with modern facilities so you can enjoy the best sports experience.
-        Whether you want to book for practice, tournaments, or special events, Turf Point has you covered!
-    </p>
-</section>
+                <p class="text-muted">
+                    Our mission is simple — provide a clean, safe, and energetic space
+                    where players can enjoy the game and create unforgettable moments.
+                </p>
 
-<!-- Gallery Section -->
-<section id="gallery" class="container my-5">
-    <h2 class="text-center mb-4">Gallery</h2>
-    <div class="row g-3 gallery">
-        <div class="col-md-4 col-sm-6">
-            <img src="https://images.unsplash.com/photo-1505842465776-3d90f616310d?auto=format&fit=crop&w=800&q=80"
-                 class="img-fluid" alt="Gallery 1">
-        </div>
-        <div class="col-md-4 col-sm-6">
-            <img src="https://images.unsplash.com/photo-1600431521340-491eca880813?auto=format&fit=crop&w=800&q=80"
-                 class="img-fluid" alt="Gallery 2">
-        </div>
-        <div class="col-md-4 col-sm-6">
-            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc04b?auto=format&fit=crop&w=800&q=80"
-                 class="img-fluid" alt="Gallery 3">
-        </div>
-        <div class="col-md-4 col-sm-6">
-            <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=80"
-                 class="img-fluid" alt="Gallery 4">
-        </div>
-        <div class="col-md-4 col-sm-6">
-            <img src="https://images.unsplash.com/photo-1577985051167-d8e9d19b57f4?auto=format&fit=crop&w=800&q=80"
-                 class="img-fluid" alt="Gallery 5">
-        </div>
-        <div class="col-md-4 col-sm-6">
-            <img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=800&q=80"
-                 class="img-fluid" alt="Gallery 6">
-        </div>
-    </div>
-</section>
+                <ul class="list-unstyled mt-3 mb-4">
+                    <li>✔ International-standard synthetic turf</li>
+                    <li>✔ Powerful lighting for day & night matches</li>
+                    <li>✔ Clean, safe & well-maintained premises</li>
+                    <li>✔ Easy booking & friendly on-site support</li>
+                </ul>
 
-<!-- Video Section -->
-<!-- Video Section -->
-<section id="video" class="video-section my-5">
-    <h2 class="text-center mb-4">Live Turf Action</h2>
-    <div class="position-relative">
-        <video id="turfVideo" muted playsinline>
-            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
-        <span class="status-badge" id="statusBadge">● Online Now</span>
-    </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="container my-5">
-    <h2 class="text-center mb-5 fw-bold" style="color: #2f855a;">Contact Us</h2>
-
-    <div class="row g-4">
-        <!-- Contact Info Cards -->
-        <div class="col-md-6">
-            <div class="row g-3">
-                <!-- Location Card -->
-                <div class="col-12">
-                    <div class="card text-white shadow-sm border-0" style="background: linear-gradient(135deg, #38b000, #6ecf8f);">
-                        <div class="card-body d-flex align-items-center">
-                            <i class="bi bi-geo-alt-fill fs-2 me-3"></i>
-                            <div>
-                                <h5 class="card-title fw-bold">Location</h5>
-                                <p class="card-text mb-0">Mumbai, India</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Phone Card -->
-                <div class="col-12">
-                    <div class="card text-white shadow-sm border-0" style="background: linear-gradient(135deg, #219ebc, #8ed1fc);">
-                        <div class="card-body d-flex align-items-center">
-                            <i class="bi bi-telephone-fill fs-2 me-3"></i>
-                            <div>
-                                <h5 class="card-title fw-bold">Phone</h5>
-                                <p class="card-text mb-0">+91 98765 43210</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Email Card -->
-                <div class="col-12">
-                    <div class="card text-white shadow-sm border-0" style="background: linear-gradient(135deg, #ff6d00, #ff9e1b);">
-                        <div class="card-body d-flex align-items-center">
-                            <i class="bi bi-envelope-fill fs-2 me-3"></i>
-                            <div>
-                                <h5 class="card-title fw-bold">Email</h5>
-                                <p class="card-text mb-0">turfpoint@example.com</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <!-- CTA -->
+                <a href="#contact" class="btn btn-success px-4">
+                    Book Your Slot Now
+                </a>
             </div>
         </div>
 
-        <!-- Google Map Embed -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body p-0">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.1000000000004!2d72.877655!3d19.076090!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c63e4f0a68f1%3A0x2d7f1ed0f3f0b8b!2sMumbai%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2sin!4v1696260000000!5m2!1sen!2sin"
-                            width="100%" height="400" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
+        <!-- RIGHT : VIDEO PANEL -->
+        <div class="col-md-5 d-flex mt-2">
+            <div class="video-box shadow-sm rounded position-relative w-100">
+
+                <video id="aboutVideo"
+                       autoplay
+                       loop
+                       playsinline
+                       class="about-video">
+                    <source src="~/videos/welcome.mp4" type="video/mp4">
+                </video>
+
+                <!-- Play / Pause Button -->
+                <button class="video-control" id="videoToggle">⏸</button>
+                <button class="video-control mute-btn" id="muteToggle">🔇</button>
             </div>
         </div>
+
     </div>
 </section>
 
 <style>
-    #contact h2 {
-        position: relative;
+
+    .mute-btn {
+        right: 70px;
+        margin-right: 50px;
     }
 
-        #contact h2::after {
-            content: '';
-            width: 60px;
-            height: 3px;
-            background-color: #2f855a;
-            display: block;
-            margin: 0.5rem auto 0;
-            border-radius: 2px;
-        }
-
-    #contact .card {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Content */
+    .about-content {
+        padding-right: 20px;
     }
 
-        #contact .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
+    /* Video box size control */
+    .video-box {
+        max-height: 420px; /* 👈 prevents video being too tall */
+        aspect-ratio: 16 / 9; /* 👈 keeps perfect video shape */
+        overflow: hidden;
+        border-radius: 12px;
+    }
 
-        #contact .card i {
-            flex-shrink: 0;
-        }
+    .about-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* 👈 crops nicely, no stretch */
+    }
 
-        #contact .card .card-title {
-            margin-bottom: 0.25rem;
+    /* Play / Pause Button */
+    .video-control {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        background: rgba(0,0,0,0.6);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+        .video-control:hover {
+            background: rgba(0,0,0,0.8);
         }
 </style>
 
 
 <script>
-    const video = document.getElementById("turfVideo");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          video.play();
+    const video = document.getElementById("aboutVideo");
+    const playBtn = document.getElementById("videoToggle");
+    const muteBtn = document.getElementById("muteToggle");
+
+    // Play / Pause
+    playBtn.addEventListener("click", () => {
+        if (video.paused) {
+            video.play();
+            playBtn.textContent = "⏸";
         } else {
-          video.pause();
+            video.pause();
+            playBtn.textContent = "▶";
         }
-      });
-    }, { threshold: 0.5 });
+    });
 
-    observer.observe(video);
-
-    // Toggle Online/Offline status
-    const statusBadge = document.getElementById("statusBadge");
-    // Change this manually when needed:
-    let isOnline = true; // set false for offline
-    if (!isOnline) {
-      statusBadge.textContent = "● Offline";
-      statusBadge.classList.add("status-offline");
-    }
+    // Mute / Unmute
+    muteBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        muteBtn.textContent = video.muted ? "🔇" : "🔊";
+    });
 </script>
+
+
+
+<!-- ================= RULES & REGULATIONS ================= -->
+<section id="rules" class="container my-5">
+    <h2 class="text-center fw-bold text-success mb-2">🏏 Rules & Regulations</h2>
+    <p class="text-center text-muted mb-4">English & Gujarati</p>
+
+    <div class="accordion shadow-sm" id="rulesAccordion">
+
+        <!-- Booking -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#r1">
+                    📅 Booking & Payment | બુકિંગ અને ચુકવણી
+                </button>
+            </h2>
+            <div id="r1" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                    <ul>
+                        <li>Advance booking via Phone / WhatsApp / Visit.</li>
+                        <li>Full payment before game starts.</li>
+                        <li>Cancel 24 hours before for refund.</li>
+                        <li>No refund for late cancellation or no-show.</li>
+                        <hr>
+                        <li>ફોન / વોટ્સએપ / હાજરી દ્વારા અગાઉથી બુકિંગ.</li>
+                        <li>રમત શરૂ પહેલાં સંપૂર્ણ ચુકવણી ફરજિયાત.</li>
+                        <li>24 કલાક પહેલાં રદ કરશો તો જ રિફંડ.</li>
+                        <li>મોડું રદ અથવા No-Show માં રિફંડ નહીં.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Time -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#r2">
+                    ⏱ Time & Slot | સમય અને સ્લોટ
+                </button>
+            </h2>
+            <div id="r2" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <ul>
+                        <li>Open all 7 days.</li>
+                        <li>Each slot is 60 minutes.</li>
+                        <li>Arrive 10 minutes early.</li>
+                        <li>Leave immediately after slot ends.</li>
+                        <hr>
+                        <li>સપ્તાહના 7 દિવસ ખુલ્લું.</li>
+                        <li>દરેક સ્લોટ 60 મિનિટનો.</li>
+                        <li>10 મિનિટ પહેલાં પહોંચવું.</li>
+                        <li>સ્લોટ પૂરો થતાં તરત સ્થળ છોડવું.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Turf -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#r3">
+                    👟 Turf Rules | ટર્ફના નિયમો
+                </button>
+            </h2>
+            <div id="r3" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <ul>
+                        <li>No smoking, alcohol, tobacco or pan masala.</li>
+                        <li>Keep turf clean. Use dustbin.</li>
+                        <li>Respect staff & property.</li>
+                        <hr>
+                        <li>સિગારેટ, દારૂ, તંબાકુ, પાન મસાલા મનાઈ.</li>
+                        <li>કચરો ડસ્ટબિનમાં નાખવો.</li>
+                        <li>સ્ટાફ અને સ્થળનું સન્માન રાખવું.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Behaviour -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#r4">
+                    👥 Player Behaviour | ખેલાડી વ્યવહાર
+                </button>
+            </h2>
+            <div id="r4" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <ul>
+                        <li>Limited players per team.</li>
+                        <li>No fighting or abusive language.</li>
+                        <li>Follow umpire & staff instructions.</li>
+                        <li>Management not responsible for lost items.</li>
+                        <hr>
+                        <li>દરેક ટીમમાં મર્યાદિત ખેલાડીઓ.</li>
+                        <li>ઝઘડો અથવા અપશબ્દો મનાઈ.</li>
+                        <li>સ્ટાફ / અંપાયરનો નિર્ણય અંતિમ.</li>
+                        <li>ખોવાયેલી વસ્તુઓ માટે જવાબદારી નહીં.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#r5">
+                    ⚠ Safety | સુરક્ષા
+                </button>
+            </h2>
+            <div id="r5" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <ul>
+                        <li>Play at your own risk.</li>
+                        <li>First aid available.</li>
+                        <li>Children below 14 need supervision.</li>
+                        <hr>
+                        <li>રમત તમારા પોતાના જોખમ પર.</li>
+                        <li>પ્રાથમિક સારવાર ઉપલબ્ધ.</li>
+                        <li>14 વર્ષથી નાની ઉંમરના બાળકો માટે દેખરેખ જરૂરી.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Damage -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#r6">
+                    💰 Damage & Cleanliness | નુકસાન અને સફાઈ
+                </button>
+            </h2>
+            <div id="r6" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <ul>
+                        <li>Any damage will be charged.</li>
+                        <li>Spitting or littering is prohibited.</li>
+                        <li>Cleaning charges may apply.</li>
+                        <hr>
+                        <li>કોઈ પણ નુકસાન માટે ચાર્જ લેવામાં આવશે.</li>
+                        <li>થૂકવું કે કચરો ફેંકવો મનાઈ.</li>
+                        <li>સફાઈ શુલ્ક લાગુ પડી શકે.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="container my-5 text-center">
+    <h2 class="fw-bold text-success">Contact Us</h2>
+    <p>📍 Bharuch, Gujarat</p>
+    <p>📞 +91 70416 09637</p>
+    <p>📱 Instagram: @@rangoonbox_cricket</p>
+</section>
+
+<!-- ================= STYLE ================= -->
+<style>
+    #rules {
+        max-width: 900px;
+    }
+
+    .accordion-button {
+        font-weight: 600;
+    }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #e6f4ea;
+            color: #1e7e34;
+        }
+
+    ul {
+        padding-left: 18px;
+    }
+
+        ul li {
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+</style>

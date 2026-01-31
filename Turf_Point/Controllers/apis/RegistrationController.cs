@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MailKit.Net.Smtp;
+using MailKit.Security;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using MimeKit;
 using Turf_Point.ApplicationContext;
 using Turf_Point.Models;
 
@@ -83,7 +86,6 @@ namespace Turf_Point.Controllers.apis
 
         // ✅ Update
         [HttpPut("{id}")]
-
         public async Task<IActionResult> Update(int id, [FromBody] Registration updatedUser)
         {
             try
@@ -109,7 +111,6 @@ namespace Turf_Point.Controllers.apis
                 existingUser.FullName = updatedUser.FullName;
                 existingUser.ContactNo = updatedUser.ContactNo;
                 existingUser.UserName = updatedUser.UserName;
-                existingUser.Password = updatedUser.Password; // ⚠️ Hash in real-world apps
 
                 _dbContext.Entry(existingUser).State = EntityState.Modified;
                 await _dbContext.SaveChangesAsync();
@@ -174,5 +175,158 @@ namespace Turf_Point.Controllers.apis
                 return StatusCode(500, new { Status = "Error", Message = ex.Message });
             }
         }
+
+
+        [HttpPost("ChangePassword")]
+        public async Task<IActionResult> changePasswd([FromBody] Authentication loginRequest)
+        {
+            try
+            {
+                var existData = await _dbContext.registrations.FirstOrDefaultAsync(o=> o.Password == loginRequest.oldPassword && o.Id == loginRequest.Id);
+                if (existData == null)
+                {
+                    return StatusCode(402, new { Status = "Fail", Result = "Old Password is Incorrect" });
+                }
+
+                existData.Password = loginRequest.Password;
+                _dbContext.registrations.Update(existData);
+                await _dbContext.SaveChangesAsync();
+                return StatusCode(200, new { Status = "OK", Result = "Successfully Saved" });
+            }
+            catch (Exception exp)
+            {
+                return BadRequest(new
+                {
+                    Status = "OK",
+                    Result = exp.Message,
+                });
+            }
+        }
+
+        public async Task SendEmailAsync(string to, string subject, string htmlBody)
+        {
+            var message = new MimeMessage();
+
+            message.From.Add(new MailboxAddress(
+                "Rangoon Box Cricket",
+                "rangoonturfcricket@bytecraze.in" // MUST match SMTP login
+            ));
+
+            message.To.Add(MailboxAddress.Parse(to));
+            message.Subject = subject;
+
+            var bodyBuilder = new BodyBuilder
+            {
+                HtmlBody = htmlBody,
+                TextBody = "A login attempt was detected on your account."
+            };
+
+            message.Body = bodyBuilder.ToMessageBody();
+
+            using var client = new SmtpClient();
+            await client.ConnectAsync("mail.bytecraze.in", 587, SecureSocketOptions.StartTls);
+            await client.AuthenticateAsync("rangoonturfcricket@bytecraze.in", "Rangoonwala@2026");
+            await client.SendAsync(message);
+            await client.DisconnectAsync(true);
+        }
+
+        [HttpGet("FrogotPassword")]
+        public async Task<IActionResult> ForgotPassword([FromQuery] string email)
+        {
+            try
+            {
+                var existData = await _dbContext.registrations.FirstOrDefaultAsync(o => o.UserName == email);
+
+                if (existData == null)
+                {
+                    return NotFound(new
+                    {
+                        Status = "Fail",
+                        Result = "User not found"
+                    });
+                }
+
+                // HTML Email Body
+                var emailBody = $@"
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <style>
+                body {{
+                    font-family: Arial, sans-serif;
+                    background-color: #f4f6f8;
+                    padding: 20px;
+                }}
+                .container {{
+                    max-width: 500px;
+                    background: #ffffff;
+                    padding: 25px;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                }}
+                h2 {{
+                    color: #2c3e50;
+                }}
+                .password {{
+                    font-size: 18px;
+                    font-weight: bold;
+                    color: #e74c3c;
+                    background: #f9f9f9;
+                    padding: 10px;
+                    border-radius: 4px;
+                    display: inline-block;
+                }}
+                .footer {{
+                    margin-top: 30px;
+                    font-size: 12px;
+                    color: #777;
+                }}
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <h2>🔐 Password Recovery</h2>
+
+                <p>Dear User,</p>
+
+                <p>We received a request to recover your account password.</p>
+
+                <p><strong>Your Password:</strong></p>
+                <p class='password'>{existData.Password}</p>
+
+                <p>Please keep this information confidential.</p>
+
+                <div class='footer'>
+                    <p>
+                        Regards,<br/>
+                        <strong>Rangoon Box Cricket Team</strong>
+                    </p>
+                </div>
+            </div>
+        </body>
+        </html>";
+
+                await SendEmailAsync(
+                    email, // send to actual user
+                    "Password Recovery – Rangoon Box Cricket",
+                    emailBody
+                );
+
+                return Ok(new
+                {
+                    Status = "OK",
+                    Result = "Password sent to your registered email"
+                });
+            }
+            catch (Exception exp)
+            {
+                return StatusCode(500, new
+                {
+                    Status = "Error",
+                    Result = exp.Message
+                });
+            }
+        }
+
     }
 }

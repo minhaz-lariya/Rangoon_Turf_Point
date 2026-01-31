@@ -1,13 +1,62 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MailKit.Net.Smtp;
+using MailKit.Security;
+using Microsoft.AspNetCore.Mvc;
+using MimeKit;
+using Turf_Point.ApplicationContext;
 
 namespace Turf_Point.Controllers
 {
     public class AdminController : Controller
     {
 
-        [HttpGet("Admin/Login")]
-        public IActionResult Login()
+        private readonly IEmailService _emailService;
+
+        public AdminController(IEmailService emailService)
         {
+            _emailService = emailService;
+        }
+
+
+        public async Task SendEmailAsync(string to, string subject, string htmlBody)
+        {
+            var message = new MimeMessage();
+
+            message.From.Add(new MailboxAddress(
+                "Rangoon Box Cricket",
+                "rangoonturfcricket@bytecraze.in" // MUST match SMTP login
+            ));
+
+            message.To.Add(MailboxAddress.Parse(to));
+            message.Subject = subject;
+
+            var bodyBuilder = new BodyBuilder
+            {
+                HtmlBody = htmlBody,
+                TextBody = "A login attempt was detected on your account."
+            };
+
+            message.Body = bodyBuilder.ToMessageBody();
+
+            using var client = new SmtpClient();
+            await client.ConnectAsync("mail.bytecraze.in", 587, SecureSocketOptions.StartTls);
+            await client.AuthenticateAsync("rangoonturfcricket@bytecraze.in", "Rangoonwala@2026");
+            await client.SendAsync(message);
+            await client.DisconnectAsync(true);
+        }
+
+
+        [HttpGet("Admin/Login")]
+        public async Task<IActionResult> Login()
+        {
+            await SendEmailAsync(
+                "sultanbasheri786@gmail.com",
+                "New Booking Completed – Action Required", @"
+                <p>Dear Rangoon Box Cricket Owner,</p>
+                <p>We would like to inform you that a new booking has been successfully completed by a customer.</p>
+                <p>Please log in to the portal to review the booking details and take any required action.</p>
+                <br/>
+                <p>Regards,<br/>
+                Rangoon Box Cricket Team</p>");
             return View();
         }
 

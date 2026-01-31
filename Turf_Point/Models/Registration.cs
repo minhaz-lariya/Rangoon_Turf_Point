@@ -12,15 +12,13 @@ namespace Turf_Point.Models
         public string FullName { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Contact Number is required")]
+       
         [Phone(ErrorMessage = "Invalid phone number")]
         public string ContactNo { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Username (Email) is required")]
         [EmailAddress(ErrorMessage = "Invalid email format")]
         public string UserName { get; set; } = string.Empty;
-
-        [Required(ErrorMessage = "Password is required")]
-        [StringLength(255, MinimumLength = 6, ErrorMessage = "Password must be at least 6 characters")]
         public string Password { get; set; } = string.Empty; // ⚠️ Store hash in production
         public DateTime Created_At { get; set; } = DateTime.Now;
         public string token { get; set; } = string.Empty;
@@ -30,9 +28,10 @@ namespace Turf_Point.Models
     [NotMapped]
     public class Authentication
     {
-        public string UserName { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty;
-        public string Token { get; set; } = string.Empty;
-        public int Id { get; set; } = 0;
+        public string? UserName { get; set; } = string.Empty;
+        public string? Password { get; set; } = string.Empty;
+        public string? oldPassword { get; set; } = string.Empty;
+        public string? Token { get; set; } = string.Empty;
+        public int? Id { get; set; } = 0;
     }
 }

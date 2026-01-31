@@ -17,6 +17,13 @@ namespace Turf_Point.Controllers
             return View();
         }
 
+        [HttpGet("Forgot-Password")]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+
         [HttpGet("Sign-In")]
         public IActionResult SignIn()
         {
@@ -31,6 +38,12 @@ namespace Turf_Point.Controllers
 
         [HttpGet("Bookings")]
         public IActionResult Bookings()
+        {
+            return View();
+        }
+
+        [HttpGet("Profile")]
+        public IActionResult userProfile()
         {
             return View();
         }

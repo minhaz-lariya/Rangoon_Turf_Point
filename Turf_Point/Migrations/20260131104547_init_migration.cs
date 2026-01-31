@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Turf_Point.Migrations
 {
     /// <inheritdoc />
-    public partial class merry_christmas : Migration
+    public partial class init_migration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -28,22 +28,6 @@ namespace Turf_Point.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "BookingMasters",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    RegistrationId = table.Column<int>(type: "int", nullable: false),
-                    BookingDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    BookingStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    createdAt = table.Column<DateTime>(type: "datetime2", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_BookingMasters", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "registrations",
                 columns: table => new
                 {
@@ -52,7 +36,7 @@ namespace Turf_Point.Migrations
                     FullName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     UserName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Password = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Created_At = table.Column<DateTime>(type: "datetime2", nullable: false),
                     token = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
@@ -79,6 +63,28 @@ namespace Turf_Point.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "BookingMasters",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RegistrationId = table.Column<int>(type: "int", nullable: false),
+                    BookingDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    BookingStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    createdAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_BookingMasters", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_BookingMasters_registrations_RegistrationId",
+                        column: x => x.RegistrationId,
+                        principalTable: "registrations",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "BookingSlots",
                 columns: table => new
                 {
@@ -87,6 +93,7 @@ namespace Turf_Point.Migrations
                     BookingMasterId = table.Column<int>(type: "int", nullable: false),
                     TimeslotId = table.Column<int>(type: "int", nullable: false),
                     Rate = table.Column<double>(type: "float", nullable: false),
+                    Status = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Created_At = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -98,6 +105,12 @@ namespace Turf_Point.Migrations
                         principalTable: "BookingMasters",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_BookingSlots_timeslots_TimeslotId",
+                        column: x => x.TimeslotId,
+                        principalTable: "timeslots",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -107,6 +120,7 @@ namespace Turf_Point.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     BookingMasterId = table.Column<int>(type: "int", nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     PaymentType = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Remark = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PaymentDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -124,9 +138,19 @@ namespace Turf_Point.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_BookingMasters_RegistrationId",
+                table: "BookingMasters",
+                column: "RegistrationId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_BookingSlots_BookingMasterId",
                 table: "BookingSlots",
                 column: "BookingMasterId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_BookingSlots_TimeslotId",
+                table: "BookingSlots",
+                column: "TimeslotId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_paymentMasters_BookingMasterId",
@@ -147,13 +171,13 @@ namespace Turf_Point.Migrations
                 name: "paymentMasters");
 
             migrationBuilder.DropTable(
-                name: "registrations");
-
-            migrationBuilder.DropTable(
                 name: "timeslots");
 
             migrationBuilder.DropTable(
                 name: "BookingMasters");
+
+            migrationBuilder.DropTable(
+                name: "registrations");
         }
     }
 }

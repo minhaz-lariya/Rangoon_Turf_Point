@@ -184,7 +184,7 @@
             });
 
             const bookingData = {
-                RegistrationId: 2,
+                RegistrationId: parseInt(localStorage.getItem("UserId")),
                 BookingDate: bookingDate,
                 Slots: bookingSlots,
                 BookingStatus: "Pending"

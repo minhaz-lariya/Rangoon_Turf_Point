@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MailKit.Net.Smtp;
+using MailKit.Security;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using MimeKit;
 using Turf_Point.ApplicationContext;
 using Turf_Point.Models;
 
@@ -50,6 +53,33 @@ namespace Turf_Point.Controllers.apis
             }
         }
 
+        public async Task SendEmailAsync(string to, string subject, string htmlBody)
+        {
+            var message = new MimeMessage();
+
+            message.From.Add(new MailboxAddress(
+                "Rangoon Box Cricket",
+                "rangoonturfcricket@bytecraze.in" // MUST match SMTP login
+            ));
+
+            message.To.Add(MailboxAddress.Parse(to));
+            message.Subject = subject;
+
+            var bodyBuilder = new BodyBuilder
+            {
+                HtmlBody = htmlBody,
+                TextBody = "A login attempt was detected on your account."
+            };
+
+            message.Body = bodyBuilder.ToMessageBody();
+
+            using var client = new SmtpClient();
+            await client.ConnectAsync("mail.bytecraze.in", 587, SecureSocketOptions.StartTls);
+            await client.AuthenticateAsync("rangoonturfcricket@bytecraze.in", "Rangoonwala@2026");
+            await client.SendAsync(message);
+            await client.DisconnectAsync(true);
+        }
+
         // ✅ CREATE new booking
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] BookingMaster booking)
@@ -57,22 +87,127 @@ namespace Turf_Point.Controllers.apis
             try
             {
                 if (!ModelState.IsValid)
-                    return BadRequest(new { Status = "Error", Message = "Invalid data", Errors = ModelState });
+                {
+                    return BadRequest(new
+                    {
+                        Status = "Error",
+                        Message = "Invalid data",
+                        Errors = ModelState
+                    });
+                }
 
-                // Ensure AllocationDate is not before BookingDate
-                if (booking.BookingDate < booking.BookingDate)
-                    return BadRequest(new { Status = "Error", Message = "Allocation date cannot be earlier than booking date" });
 
+                var bookedSlotes = await _dbcontext.BookingSlots.Where(o => o.BookingMaster!.BookingDate == booking.BookingDate).ToListAsync();
+
+                var bookedSlotIds = bookedSlotes.Select(o => o.TimeslotId).ToHashSet();
+
+                if (booking.Slots.Any(s => bookedSlotIds.Contains(s.TimeslotId)))
+                {
+                    return BadRequest(new
+                    {
+                        Status = "Fail",
+                        Message = "You missed!!! Some slotes are already booked!. Try Again Later"
+                    });
+                }
+
+                var regUser = await _dbcontext.registrations.FindAsync(booking.RegistrationId);
+
+                var bookingSlots = booking!.Slots;
+                var customerName = regUser!.FullName;
+                var bookingDate = booking!.BookingDate.ToString("dd MMM yyyy");
+
+                // Build timeslot HTML
+                var timeSlotsHtml = "";
+                var slotes = await _dbcontext.timeslots.Where(o => booking.Slots.Select(S => S.TimeslotId).Contains(o.Id)).ToListAsync();
+                foreach (var slot in slotes)
+                {
+                    timeSlotsHtml += $"<li>{slot.Timename}</li>";
+                }
+
+                // Save booking
                 _dbcontext.BookingMasters.Add(booking);
                 await _dbcontext.SaveChangesAsync();
 
-                return Ok(new { Status = "OK", Message = "Booking created successfully" });
+                // HTML Email Body
+                var emailBody = $@"
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body {{
+                            font-family: Arial, sans-serif;
+                            background-color: #f4f6f8;
+                            padding: 20px;
+                        }}
+                        .container {{
+                            max-width: 600px;
+                            background: #ffffff;
+                            padding: 20px;
+                            border-radius: 8px;
+                        }}
+                        h2 {{
+                            color: #2c3e50;
+                        }}
+                        ul {{
+                            padding-left: 20px;
+                        }}
+                        .footer {{
+                            margin-top: 30px;
+                            font-size: 12px;
+                            color: #777;
+                        }}
+                    </style>
+                </head>
+                <body>
+                    <div class='container'>
+                        <h2>🏏 New Booking Completed</h2>
+
+                        <p>Dear <strong>Rangoon Box Cricket Owner</strong>,</p>
+
+                        <p>A new booking has been successfully completed. Below are the details:</p>
+
+                        <p>
+                            <strong>Customer Name:</strong> {customerName}<br/>
+                            <strong>Booking Date:</strong> {bookingDate}
+                        </p>
+
+                        <p><strong>Booked Time Slots:</strong></p>
+                        <ul>
+                            {timeSlotsHtml}
+                        </ul>
+
+                        <p>Please log in to the admin portal to review and take necessary action.</p>
+
+                        <div class='footer'>
+                            <p>Regards,<br/>
+                            <strong>Rangoon Box Cricket Team</strong></p>
+                        </div>
+                    </div>
+                </body>
+                </html>";
+
+                await SendEmailAsync(
+                    "ps7444812@gmail.com",
+                    "New Booking Completed – Action Required",
+                    emailBody
+                );
+
+                return Ok(new
+                {
+                    Status = "OK",
+                    Message = "Booking created successfully"
+                });
             }
             catch (Exception ex)
             {
-                return Ok(new { Status = "Error", Message = ex.Message });
+                return StatusCode(500, new
+                {
+                    Status = "Error",
+                    Message = ex.Message
+                });
             }
         }
+
 
         // ✅ UPDATE booking
         [HttpPut("{id}")]
