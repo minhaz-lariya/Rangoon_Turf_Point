@@ -329,7 +329,6 @@ namespace Turf_Point.Controllers.apis
             {
                 return StatusCode(500, new { Status = "Error", Result = ex.Message });
             }
-
         }
 
         [HttpGet("todays-bookings")]
