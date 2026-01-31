@@ -187,7 +187,7 @@ namespace Turf_Point.Controllers.apis
                 </html>";
 
                 await SendEmailAsync(
-                    "ps7444812@gmail.com",
+                    "sahebajpankhawala61@gmail.com",
                     "New Booking Completed – Action Required",
                     emailBody
                 );
