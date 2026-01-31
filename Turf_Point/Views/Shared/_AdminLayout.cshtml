@@ -17,7 +17,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
 
-        table td{
+        table td {
             font-size: 11px;
         }
 
@@ -50,24 +50,24 @@
             scrollbar-width: thin;
         }
 
-        /* Custom Scrollbar */
-        .sidebar::-webkit-scrollbar {
-            width: 6px;
-        }
+            /* Custom Scrollbar */
+            .sidebar::-webkit-scrollbar {
+                width: 6px;
+            }
 
-        .sidebar::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-        }
+            .sidebar::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 3px;
+            }
 
-        .sidebar::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 3px;
-        }
+            .sidebar::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 3px;
+            }
 
-        .sidebar::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
+                .sidebar::-webkit-scrollbar-thumb:hover {
+                    background: rgba(255, 255, 255, 0.5);
+                }
 
         .sidebar-header {
             background-color: #2d6a4f;
@@ -99,9 +99,9 @@
             display: none !important;
         }
 
-        .sidebar-close-btn:hover {
-            opacity: 0.8;
-        }
+            .sidebar-close-btn:hover {
+                opacity: 0.8;
+            }
 
         .sidebar-title {
             margin: 0;
@@ -124,11 +124,11 @@
             transition: all 0.3s ease;
         }
 
-        .sidebar a:hover {
-            background-color: #40916c;
-            color: white;
-            border-left-color: #52de97;
-        }
+            .sidebar a:hover {
+                background-color: #40916c;
+                color: white;
+                border-left-color: #52de97;
+            }
 
         /* Dropdown Styles */
         .sidebar-dropdown-toggle {
@@ -155,15 +155,15 @@
             transition: max-height 0.3s ease;
         }
 
-        .sidebar-dropdown-content.active {
-            max-height: 400px;
-        }
+            .sidebar-dropdown-content.active {
+                max-height: 400px;
+            }
 
-        .sidebar-dropdown-content a {
-            padding-left: 45px;
-            font-size: 0.9em;
-            background-color: rgba(255, 255, 255, 0.05);
-        }
+            .sidebar-dropdown-content a {
+                padding-left: 45px;
+                font-size: 0.9em;
+                background-color: rgba(255, 255, 255, 0.05);
+            }
 
         .sidebar-footer {
             background-color: #1b4332;
@@ -240,18 +240,17 @@
 
         /* Mobile Responsive */
         @@media (max-width: 768px) {
-            .sidebar
-            {
+            .sidebar {
                 transform: translateX(-100%);
             }
 
-            .sidebar.show {
-                transform: translateX(0);
-            }
+                .sidebar.show {
+                    transform: translateX(0);
+                }
 
-            .sidebar.show .sidebar-close-btn {
-                display: flex !important;
-            }
+                    .sidebar.show .sidebar-close-btn {
+                        display: flex !important;
+                    }
 
             .menu-btn {
                 display: flex !important;
@@ -264,7 +263,6 @@
             .main-content {
                 margin-left: 0;
             }
-
         }
 
         /* GLOBAL SCROLLBAR - 1px width, template color */
@@ -337,50 +335,6 @@
             <a href="@Url.Content("~/Admin/Payments")" onclick="autoCloseSidebar()">
                 <i class="bi bi-people me-2"></i>Payments
             </a>
-
-            <!-- Reports Dropdown -->
-            <div class="sidebar-dropdown">
-                <a href="#" class="sidebar-dropdown-toggle" onclick="toggleSidebarDropdown(event, 'reports-dropdown')">
-                    <i class="bi bi-graph-up me-2"></i>Reports
-                    <span class="dropdown-arrow">▾</span>
-                </a>
-                <div class="sidebar-dropdown-content" id="reports-dropdown">
-                    <a href="#daily-report" onclick="autoCloseSidebar()">Daily Report</a>
-                    <a href="#monthly-report" onclick="autoCloseSidebar()">Monthly Report</a>
-                    <a href="#revenue-report" onclick="autoCloseSidebar()">Revenue Report</a>
-                    <a href="#user-report" onclick="autoCloseSidebar()">User Analytics</a>
-                </div>
-            </div>
-
-            <!-- Settings Dropdown -->
-            <div class="sidebar-dropdown">
-                <a href="#" class="sidebar-dropdown-toggle" onclick="toggleSidebarDropdown(event, 'settings-dropdown')">
-                    <i class="bi bi-gear me-2"></i>Settings
-                    <span class="dropdown-arrow">▾</span>
-                </a>
-                <div class="sidebar-dropdown-content" id="settings-dropdown">
-                    <a href="#profile-settings" onclick="autoCloseSidebar()">Profile Settings</a>
-                    <a href="#system-settings" onclick="autoCloseSidebar()">System Settings</a>
-                    <a href="#payment-settings" onclick="autoCloseSidebar()">Payment Settings</a>
-                    <a href="#notification-settings" onclick="autoCloseSidebar()">Notifications</a>
-                </div>
-            </div>
-
-            <!-- Quick Links Dropdown -->
-            <div class="sidebar-dropdown mt-2">
-                <a href="#" class="sidebar-dropdown-toggle"
-                   onclick="toggleSidebarDropdown(event, 'quicklinks-dropdown')">
-                    <i class="bi bi-lightning-charge me-2"></i>Quick Links
-                    <span class="dropdown-arrow">▾</span>
-                </a>
-                <div class="sidebar-dropdown-content" id="quicklinks-dropdown">
-                    <a href="#activity-log" onclick="autoCloseSidebar()">Activity Log</a>
-                    <a href="#backup-data" onclick="autoCloseSidebar()">Backup Data</a>
-                    <a href="#system-status" onclick="autoCloseSidebar()">System Status</a>
-                    <a href="#change-password" onclick="autoCloseSidebar()">Change Password</a>
-                    <a href="#documentation" onclick="autoCloseSidebar()">Documentation</a>
-                </div>
-            </div>
         </div>
 
         <div class="sidebar-footer">
@@ -404,7 +358,6 @@
             </button>
 
             <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="accountDropdown">
-                <li><a class="dropdown-item px-3 py-2" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
                 <li><a class="dropdown-item px-3 py-2" href="@Url.Content("~/Admin/Change-Password")"><i class="bi bi-key me-2"></i>Change Password</a></li>
                 <li>
                     <hr class="dropdown-divider my-0">
